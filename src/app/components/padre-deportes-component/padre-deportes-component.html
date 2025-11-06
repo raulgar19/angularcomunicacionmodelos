@@ -1,0 +1,14 @@
+<div>
+  <h1>Padre Deportes</h1>
+  <h2 style="color: fuchsia">{{ mensaje }}</h2>
+  <ul>
+    @for (deporte of deportes; track $index) {
+    <li>
+      <app-hijo-deporte-component
+        [sport]="deporte"
+        (seleccionarFavoritoPadre)="seleccionarFavoritoPadre($event)"
+      ></app-hijo-deporte-component>
+    </li>
+    }
+  </ul>
+</div>
