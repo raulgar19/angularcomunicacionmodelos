@@ -13,6 +13,7 @@ import { HijoDeporteComponent } from './components/hijo-deporte-component/hijo-d
 import { ComicComponent } from './components/comic-component/comic-component';
 import { LibreriaComponent } from './components/libreria-component/libreria-component';
 import { FormsModule } from '@angular/forms';
+import { ServiceComics } from './services/serviceComic';
 
 @NgModule({
   declarations: [
@@ -28,7 +29,7 @@ import { FormsModule } from '@angular/forms';
     LibreriaComponent,
   ],
   imports: [BrowserModule, routing, FormsModule],
-  providers: [provideBrowserGlobalErrorListeners(), appRoutingProvider],
+  providers: [provideBrowserGlobalErrorListeners(), appRoutingProvider, ServiceComics],
   bootstrap: [App],
 })
 export class AppModule {}

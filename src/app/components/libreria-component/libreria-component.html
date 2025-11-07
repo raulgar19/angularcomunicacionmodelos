@@ -1,26 +1,79 @@
-<div>
-  <h1>Libreria Comics</h1>
-  <form #comicForm="ngForm">
-    <label>Titulo</label>
-    <input type="text" name="cajatitulo" #cajatitulo />
-    <label>Descripcion</label>
-    <input type="text" name="cajadescripcion" #cajadescripcion />
-    <label>Imagen</label>
-    <input type="text" name="cajaimagen" #cajaimagen />
-    <button (click)="createComic()">Nuevo Comic</button>
-  </form>
-  @if (comicFavorito) {
-  <div style="background-color: lightcyan">
-    <h2 style="color: fuchsia">{{ comicFavorito.titulo }}</h2>
-    <h3 style="color: blueviolet">{{ comicFavorito.descripcion }}</h3>
-    <img src="{{ comicFavorito.imagen }}" style="width: 100px; height: 120px" /><br />
+<div class="container mt-4">
+  <h1 class="text-center mb-4 display-4 fw-bold text-primary">Libreria Comics</h1>
+
+  <div class="card shadow-lg mb-4 border-0">
+    <div
+      class="card-body bg-gradient"
+      style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+    >
+      <form #comicForm="ngForm" class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label text-white fw-bold">Titulo</label>
+          <input
+            type="text"
+            class="form-control form-control-lg"
+            name="cajatitulo"
+            #cajatitulo
+            placeholder="Título del comic"
+          />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label text-white fw-bold">Descripcion</label>
+          <input
+            type="text"
+            class="form-control form-control-lg"
+            name="cajadescripcion"
+            #cajadescripcion
+            placeholder="Descripción"
+          />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label text-white fw-bold">Imagen</label>
+          <input
+            type="text"
+            class="form-control form-control-lg"
+            name="cajaimagen"
+            #cajaimagen
+            placeholder="URL de la imagen"
+          />
+        </div>
+        <div class="col-12 text-center mt-3">
+          <button (click)="createComic()" class="btn btn-success btn-lg px-5 fw-bold">
+            <i class="bi bi-plus-circle"></i> Nuevo Comic
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
-  } @for (c of comics; track c; let i = $index) {
-  <app-comic
-    [comic]="c"
-    [index]="i"
-    (seleccionarFav)="seleccionarFavorito($event)"
-    (borrarComic)="deleteComic($event)"
-  ></app-comic>
+
+  @if (comicFavorito) {
+  <div
+    class="card shadow-lg mb-4 border-3 border-warning"
+    style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)"
+  >
+    <div class="card-body text-center text-white">
+      <h2 class="display-5 fw-bold mb-3">⭐ {{ comicFavorito.titulo }}</h2>
+      <h3 class="h4 mb-3 fst-italic">{{ comicFavorito.descripcion }}</h3>
+      <img
+        src="{{ comicFavorito.imagen }}"
+        class="img-fluid rounded shadow"
+        style="max-width: 200px; height: auto"
+        alt="{{ comicFavorito.titulo }}"
+      />
+    </div>
+  </div>
   }
+
+  <div class="row g-4">
+    @for (c of comics; track c; let i = $index) {
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <app-comic
+        [comic]="c"
+        [index]="i"
+        (seleccionarFav)="seleccionarFavorito($event)"
+        (borrarComic)="deleteComic($event)"
+      ></app-comic>
+    </div>
+    }
+  </div>
 </div>
