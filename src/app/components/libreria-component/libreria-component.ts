@@ -1,17 +1,38 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild, ElementRef } from '@angular/core';
 import { Comic } from '../../models/comic';
 
 @Component({
-  selector: 'app-libreria-component',
+  selector: 'app-libreria',
   standalone: false,
   templateUrl: './libreria-component.html',
   styleUrl: './libreria-component.css',
 })
 export class LibreriaComponent {
-  public libreria: Array<Comic>;
+  public comics: Array<Comic>;
+  public comicFavorito!: Comic;
+
+  @ViewChild('cajatitulo') cajaTitulo!: ElementRef;
+  @ViewChild('cajadescripcion') cajaDescripcion!: ElementRef;
+  @ViewChild('cajaimagen') cajaImagen!: ElementRef;
+
+  seleccionarFavorito(favorito: Comic): void {
+    this.comicFavorito = favorito;
+  }
+
+  deleteComic(index: number) {
+    this.comics.splice(index, 1);
+  }
+
+  createComic(): void {
+    let titulo = this.cajaTitulo.nativeElement.value;
+    let descripcion = this.cajaDescripcion.nativeElement.value;
+    let imagen = this.cajaImagen.nativeElement.value;
+    let comicNew = new Comic(titulo, imagen, descripcion);
+    this.comics.push(comicNew);
+  }
 
   constructor() {
-    this.libreria = [
+    this.comics = [
       new Comic(
         'Spiderman',
         'https://images-na.ssl-images-amazon.com/images/I/61AYfL5069L.jpg',
@@ -24,7 +45,7 @@ export class LibreriaComponent {
       ),
       new Comic(
         'Guardianes de la Galaxia',
-        'https://cdn.normacomics.com/media/catalog/product/cache/1/thumbnail/9df78eab33525d08d6e5fb8d27136e95/g/u/guardianes_galaxia_guadianes_infinito.jpg',
+        'https://upload.wikimedia.org/wikipedia/commons/d/df/C2E2_2016_Contest_-_Groot_%2834170224005%29.jpg',
         'Yo soy Groot'
       ),
       new Comic(
